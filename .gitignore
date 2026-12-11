@@ -1,0 +1,29 @@
+node_modules/
+.env
+.env.backup
+npm-debug.log*
+*.log
+.DS_Store
+.neon
+.neon-cli-config/
+# Local environment variants
+.env.*
+!.env.example
+
+# Database dumps and backup artifacts
+*.dump
+*.dump.*
+*.backup
+*.bak
+*.sql.gz
+**/backups/
+**/.migration-backups/
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+**/tmp/
+**/temp/

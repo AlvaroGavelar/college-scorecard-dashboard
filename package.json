@@ -1,0 +1,22 @@
+{
+  "name": "college-scorecard-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard acadêmico conectado ao College Scorecard em PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
