@@ -2,3 +2,18 @@
 @media(max-width:1100px){.sidebar{width:220px}.main{margin-left:220px}.content{padding:28px 24px}.topbar{padding:0 24px}.kpi-grid{gap:10px}.kpi{padding:14px}.top-charts{grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr)}.lower-charts{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.sidebar{transform:translateX(-100%);transition:transform .24s;box-shadow:8px 0 25px #182b4210}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-toggle{display:block}.topbar{padding:0 18px}.content{padding:25px 18px}.kpi-grid{grid-template-columns:repeat(2,1fr)}.top-charts,.lower-charts,.admission-grid{grid-template-columns:1fr}.chart-wrap{height:225px}.state-chart{height:255px}.admission-filters{grid-template-columns:repeat(2,1fr)}.admission-average{border-left:0;padding:6px 0}.sort-hint{display:none}}
 @media(max-width:520px){.content{padding:21px 13px}.topbar{height:58px;padding:0 13px}.live-chip{font-size:0;gap:0}.live-chip span{width:7px;height:7px}.top-actions{gap:12px}.page-heading{align-items:flex-start}.page-heading h1{font-size:24px}.page-heading p{max-width:300px;line-height:1.55}.updated{display:none}.kpi{min-height:105px;padding:12px}.kpi-value{font-size:22px}.kpi-label{font-size:9px}.chart-card{padding:16px 13px}.table-card{padding:14px 11px}.filter-row{display:grid;grid-template-columns:1fr 1fr}.search-box{min-width:0;grid-column:1/-1}.filter-row select{width:100%}.table-meta{padding-top:13px}.admission-filters{grid-template-columns:1fr 1fr;padding:14px}.admission-average{grid-column:1/-1}.map-toolbar{height:auto;min-height:75px;padding:12px;gap:10px;align-items:flex-start;flex-direction:column}.map-filters{width:100%}.map-filters select{flex:1;min-width:0}.map-filters select:first-child{max-width:58%}#mapCanvas{min-height:380px;height:56vh}.detail-grid{grid-template-columns:1fr 1fr}.modal{padding:22px 17px}.footer{line-height:1.6}}
+
+/* Destaques compactos das agências na visão geral */
+#agencyPreview .rank-row{height:auto;min-height:44px;padding:5px 6px;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;border-bottom-color:#edf1f5;border-radius:6px;transition:background-color .16s ease}
+#agencyPreview .rank-row:hover{background:#f7f9fc}
+#agencyPreview .rank-number{width:26px;height:26px;border-radius:50%;border:1px solid #e7edf4;background:#f7f9fc;color:#74849a;font-size:9px;font-variant-numeric:tabular-nums}
+#agencyPreview .rank-row:first-child .rank-number{border-color:#d9e8fa;background:#edf5ff;color:#2c70bd}
+#agencyPreview .rank-name{min-width:0;color:#3d5067;font-size:12px;line-height:1.35}
+#agencyPreview .rank-count{font-size:12px;font-weight:700;color:#2c4058;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){#agencyPreview .rank-row{min-height:42px;padding-inline:4px;grid-template-columns:26px minmax(0,1fr) auto;gap:8px}#agencyPreview .rank-name{font-size:11px}#agencyPreview .rank-count{font-size:11px}}
+#page-overview .lower-charts>article.card:nth-child(2)>.card-head{padding:10px 14px 0}
+.year-chart-card .year-chart-note{margin:8px 0 0;color:#929eac;font-size:9px;line-height:1.5}
+.carnegie-chart-viewport{height:min(70vh,680px);min-height:340px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
+.carnegie-chart-inner{min-width:0}
+.carnegie-chart-note{margin:12px 0 0;color:#929eac;font-size:9px;line-height:1.5}
+@media(max-width:800px){.carnegie-chart-viewport{height:65vh;min-height:320px}}

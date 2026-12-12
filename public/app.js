@@ -88,13 +88,31 @@ async function showSchool(id) {
   } catch(error) { $('#modalBody').innerHTML=`<p class="empty">${enc(error.message)}</p>`; }
 }
 
+function wrapCarnegieLabel(value, maxLength = 24) {
+  const words = String(value || '').trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && candidate.length > maxLength) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
 async function loadAdmissions() {
   const params = new URLSearchParams(); if($('#admState').value)params.set('state',$('#admState').value);if($('#admFrom').value)params.set('de',$('#admFrom').value);if($('#admTo').value)params.set('ate',$('#admTo').value);
   const data = await api(`/api/admissions?${params}`);
   $('#admissionMean').textContent = pct(data.resumo.media); $('#admissionTotal').textContent = `${numberFmt.format(data.resumo.total)} avaliações`;
   setChart('admissionStates','#admissionStateChart',{type:'bar',data:{labels:data.porEstado.map(x=>x.estado),datasets:[{data:data.porEstado.map(x=>x.media*100),backgroundColor:'#76b8d7',borderRadius:4,barThickness:9}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.toLocaleString('pt-BR',{maximumFractionDigits:1})}% · média do estado`}}},scales:{x:{min:0,max:100,grid:{color:'#eef2f6'},border:{display:false},ticks:{font:axisFont,color:'#97a4b2',callback:v=>`${v}%`}},y:{grid:{display:false},border:{display:false},ticks:{font:axisFont,color:'#728398'}}}}});
   const carnegie = data.porCarnegie;
-  setChart('carnegie','#carnegieChart',{type:'bar',data:{labels:carnegie.map(x=>x.descricao),datasets:[{data:carnegie.map(x=>x.media*100),backgroundColor:chartColors[1],borderRadius:4,barThickness:12}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.toLocaleString('pt-BR',{maximumFractionDigits:1})}% · média da classificação`}}},scales:{x:{min:0,max:100,grid:{color:'#eef2f6'},border:{display:false},ticks:{font:axisFont,color:'#97a4b2',callback:v=>`${v}%`}},y:{grid:{display:false},border:{display:false},ticks:{font:axisFont,color:'#728398',callback:(value,index)=>{const label=carnegie[index]?.descricao||'';return label.length>27?`${label.slice(0,25)}…`:label}}}}}});
+  $('.carnegie-chart-inner').style.height = `${Math.max(390, carnegie.length * 40)}px`;
+  setChart('carnegie','#carnegieChart',{type:'bar',data:{labels:carnegie.map(x=>x.descricao),datasets:[{data:carnegie.map(x=>x.media*100),backgroundColor:chartColors[1],borderRadius:4,barThickness:16}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`Média da nota (escala 0–100): ${c.raw.toLocaleString('pt-BR',{maximumFractionDigits:1})}`}}},scales:{x:{position:'top',min:0,max:100,grid:{color:'#eef2f6'},border:{display:false},title:{display:true,text:'Média da nota (escala 0–100)',color:'#728398',font:axisFont},ticks:{font:axisFont,color:'#97a4b2',callback:v=>numberFmt.format(Number(v))}},y:{grid:{display:false},border:{display:false},ticks:{autoSkip:false,padding:6,font:axisFont,color:'#728398',callback:(value,index)=>wrapCarnegieLabel(carnegie[index]?.descricao)}}}}});
 }
 
 let accreditationData = [];
